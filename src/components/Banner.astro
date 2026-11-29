@@ -1,0 +1,68 @@
+---
+// Scrolling announcement banner at the top of every page.
+// Change the wording here. The phrase repeats endlessly across the banner.
+const text = 'Coming Soon 2027';
+const copies = 8; // enough to fill very wide screens
+---
+
+<div class="banner" role="region" aria-label="Announcement">
+  <p class="visually-hidden">{text}</p>
+  <div class="track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="group">
+        {Array.from({ length: copies }).map(() => <span class="item">{text}</span>)}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .banner {
+    background: var(--maroon);
+    color: var(--cream);
+    height: 48px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    /* One full group width per cycle: 8 items at ~440px, about 50px a second */
+    animation: banner-scroll 70s linear infinite;
+  }
+
+  .group {
+    display: flex;
+    flex: none;
+  }
+
+  .item {
+    flex: none;
+    padding-right: 117px;
+    font-family: var(--font-banner);
+    font-size: 20px;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+    position: relative;
+    top: 2px;
+  }
+
+  @keyframes banner-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* People who turn on "reduce motion" see a still banner */
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

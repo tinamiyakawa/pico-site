@@ -7,6 +7,14 @@
 }
 
 @font-face {
+  font-family: 'ABC Stefan Bubble';
+  src: url('/fonts/abc-stefan-bubble.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'TT Commons Compact';
   src: url('/fonts/tt-commons-compact-medium.woff2') format('woff2');
   font-weight: 500;
@@ -22,6 +30,8 @@
   --font-display: 'TT Commons Condensed', 'Barlow Condensed', 'Arial Narrow', sans-serif;
   /* Body face: TT Commons Pro Compact Medium (email field, copyright, body copy) */
   --font-body: 'TT Commons Compact', system-ui, sans-serif;
+  /* Banner face: ABC Stefan Bubble */
+  --font-banner: 'ABC Stefan Bubble', var(--font-display);
 
   --gutter: clamp(1.25rem, 3.5vw, 2.75rem);
 }

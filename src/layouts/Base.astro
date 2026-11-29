@@ -1,6 +1,7 @@
 ---
 import '@fontsource/barlow-condensed/700.css';
 import '../styles/global.css';
+import Banner from '../components/Banner.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BouncingPhotos from '../components/BouncingPhotos.astro';
@@ -36,6 +37,13 @@ const {
     />
     <link
       rel="preload"
+      href="/fonts/abc-stefan-bubble.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
       href="/fonts/tt-commons-compact-medium.woff2"
       as="font"
       type="font/woff2"
@@ -48,6 +56,7 @@ const {
     <meta property="og:description" content={description} />
   </head>
   <body>
+    <Banner />
     <Header />
     <main>
       <slot />

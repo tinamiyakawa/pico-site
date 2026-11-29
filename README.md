@@ -14,7 +14,8 @@ npm run dev        # http://localhost:4321
 ```
 src/
   layouts/Base.astro       <head>, fonts, header + footer wrapper (every page uses this)
-  components/Header.astro  Spring Menu · tagline · About
+  components/Banner.astro  scrolling "Coming Soon 2027" banner (edit text here)
+  components/Header.astro  tagline
   components/Footer.astro  email signup + copyright
   components/Logo.astro    PICO wordmark (SVG, color follows CSS)
   pages/index.astro        splash page
@@ -43,7 +44,8 @@ a different backend (e.g. Buttondown, Mailchimp, Formspree) — change the form'
 ## Before launch
 
 - **Font license:** `public/fonts/` currently holds the *trial* TT Commons Pro
-  (Condensed Bold for headings, Compact Medium for body text). Replace both with
-  the licensed web fonts (convert to woff2, same filenames) and make sure the
-  license covers web embedding.
+  (Condensed Bold for headings, Compact Medium for body text) and the *trial*
+  ABC Stefan Bubble (scrolling banner). Replace them with the licensed web
+  fonts (convert to woff2, same filenames) and make sure the licenses cover
+  web embedding.
 - Logo is from the original vector (pico-logo.pdf).
